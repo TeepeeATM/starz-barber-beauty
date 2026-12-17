@@ -164,3 +164,13 @@
     min-height: min(780px, calc(100svh - 178px - env(safe-area-inset-bottom, 0px)));
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .barberPhoto[data-fade="visible"] {
+    transition: opacity 250ms ease-out;
+  }
+
+  .barberPhoto[data-fade="pending"] {
+    opacity: 0;
+  }
+}
