@@ -1,30 +1,37 @@
-.hero-carousel { background: #201a17; }
-.hero-slide { object-fit: cover; object-position: center; opacity: 0; animation: hero-crossfade 18s infinite; filter: none; }
-.hero-slide.slide-one { animation-delay: 0s; }
-.hero-slide.slide-two { animation-delay: 6s; object-position: 50% 42%; }
-.hero-slide.slide-three { animation-delay: 12s; object-position: 50% 45%; }
-.hero-shade {
-  background:
-    linear-gradient(90deg, rgba(20,14,12,.72) 0%, rgba(20,14,12,.38) 42%, rgba(20,14,12,.06) 78%),
-    linear-gradient(0deg, rgba(20,14,12,.42), transparent 58%);
+.hero-carousel {
+  background: var(--ink);
 }
+
+.hero-carousel .hero-slide {
+  opacity: 0;
+}
+
+.hero-carousel .slide-one {
+  opacity: 1;
+}
+
+.hero-carousel .slide-two,
+.hero-carousel .slide-three {
+  animation: hero-crossfade 18s infinite;
+}
+
+.hero-carousel .slide-two {
+  animation-delay: 5s;
+  object-position: 50% 42%;
+}
+
+.hero-carousel .slide-three {
+  animation-delay: 11s;
+  object-position: 50% 45%;
+}
+
 @keyframes hero-crossfade {
   0% { opacity: 0; }
-  5% { opacity: 1; }
-  29% { opacity: 1; }
-  34% { opacity: 0; }
-  100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-slide { animation: none; opacity: 0; }
-  .hero-slide.slide-one { opacity: 1; }
+  5.56%, 33.33% { opacity: 1; }
+  38.89%, 100% { opacity: 0; }
 }
 
 @media (max-width: 800px) {
-  .hero-slide.slide-one,
-  .hero-slide.slide-two { object-position: 58% center; }
-  .hero-slide.slide-three { object-position: center; }
-  .hero-shade {
-    background: linear-gradient(0deg, rgba(20,14,12,.7) 0%, rgba(20,14,12,.18) 68%, rgba(20,14,12,.04));
-  }
+  .hero-carousel .slide-two { object-position: 58% center; }
+  .hero-carousel .slide-three { object-position: center; }
 }

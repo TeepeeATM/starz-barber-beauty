@@ -9,5 +9,5 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { SocialRail } from "@/components/SocialRail";
 
 export const metadata: Metadata = { title:{default:"Starz Barber & Beauty",template:"%s | Starz Barber & Beauty"},description:"Barber and beauty services in Horn Lake, Mississippi." };
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><a className="skip" href="#main">Skip to content</a><Header/><ScrollReveal/><SocialRail/><main id="main">{children}</main><Footer/></body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><a className="skip" href="#main">Skip to content</a><Header/><ScrollReveal/><main id="main">{children}</main><SocialRail/><Footer/></body></html>}
 
