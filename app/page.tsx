@@ -13,9 +13,19 @@ export default function Home() {
         <Image className="hero-slide slide-two" src="/images/IMG_2950.jpeg" alt="J. Wise finishing a client's hairline with a razor" fill sizes="100vw"/>
         <Image className="hero-slide slide-three" src="/images/IMG_2931.jpeg" alt="Starz Barber and Beauty storefront on Dancy Boulevard" fill sizes="100vw"/>
       </div>
-      <div className="hero-shade"/><div className="hero-lines" aria-hidden="true"><span/><span/><span/></div>
-      <div className="hero-copy"><p className="lede">Haircuts, beard work, loc styling and beauty services on Dancy Boulevard in Horn Lake.</p><div className="actions"><a className="button" href={bookingUrl}>Book Appointment</a><Link className="text-link light" href="/services">Services &amp; prices →</Link></div><div className="proof"><span><strong>4.9-star</strong> rating on Google</span><span>Serving North Mississippi since 2008</span></div></div>
-      <span className="scroll-cue" aria-hidden="true">Scroll <i/></span>
+      <div className="hero-shade" />
+      <div className={`hero-copy ${styles.heroCopy}`}>
+        <h1>Barber &amp; beauty<br className={styles.heroBreak} /> in Horn Lake</h1>
+        <p className="lede">Haircuts, beard work, loc styling and beauty services on Dancy Boulevard.</p>
+        <div className="actions">
+          <a className="button" href={bookingUrl}>Book Appointment</a>
+          <Link className="text-link light" href="/services">Services &amp; prices →</Link>
+        </div>
+        <div className="proof">
+          <span><strong>4.9-star</strong> rating on Google</span>
+          <span>Serving North Mississippi since 2008</span>
+        </div>
+      </div>
     </section>
     <section className="section wrap" id="services"><SectionHeading title="Main services" copy="Book a full haircut, taper and lineup, beard service, razor shave or youth cut. Every service lists its current price and appointment length before you choose a time."/><ServiceList limit={6}/><Link className="button button-outline" href="/services">See all services</Link></section>
     <section className="split dark" id="master-barber"><div className="split-image"><Image src="/images/IMG_2950.jpeg" alt="J. Wise completing precise razor work at Starz" fill sizes="(max-width: 800px) 100vw, 50vw"/></div><div className="split-copy"><h2>Meet J. Wise, Master Barber</h2><p>J. Wise works with adults and younger clients across full haircuts, tapers, lineups, beard shaping and razor shaves. He starts by asking how you wear your hair between appointments, then adjusts the cut around your hairline, growth pattern and preferred finish. The goal is a cut that looks sharp when you leave and remains easy to maintain afterward.</p><Link className="text-link light" href="/about">More about J. Wise →</Link></div></section>
