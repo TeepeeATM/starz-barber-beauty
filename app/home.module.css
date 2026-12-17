@@ -76,3 +76,34 @@
   .homeMap p { margin-top: 10px; }
 }
 
+
+.heroCopy:global(.hero-copy) {
+  padding-block: clamp(68px, 10vw, 140px) clamp(40px, 6vw, 80px);
+}
+
+.heroCopy:global(.hero-copy) h1 {
+  max-width: 14ch;
+  font-size: clamp(3.35rem, 7.2vw, 6.4rem);
+  text-wrap: balance;
+}
+
+@media (max-width: 800px) {
+  .heroCopy:global(.hero-copy) {
+    padding-block: 88px 34px;
+  }
+
+  .heroCopy:global(.hero-copy) h1 {
+    margin-bottom: 16px;
+    font-size: clamp(2.65rem, 10vw, 4.8rem);
+  }
+
+  .heroCopy :global(.proof) {
+    margin-top: 28px;
+    padding-top: 14px;
+    gap: 4px 18px;
+  }
+
+  .heroBreak {
+    display: none;
+  }
+}
