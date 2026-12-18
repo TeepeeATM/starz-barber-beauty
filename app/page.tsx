@@ -13,8 +13,21 @@ export default function Home() {
   return <>
     {showFirstVisitOffer && (
       <aside className={styles.offer} aria-label="First visit offer">
-        <strong>New customers get $10 off</strong>
-        <span>Show code <b>STARZ10</b> in the shop</span>
+        <input id="pause-offer" className={styles.offerPause} type="checkbox" aria-label="Pause offer animation" />
+        <label className={styles.offerControl} htmlFor="pause-offer" aria-hidden="true">
+          <span className={styles.pauseIcon}>Ⅱ</span>
+          <span className={styles.playIcon}>▶</span>
+        </label>
+        <div className={styles.offerWindow}>
+          <div className={styles.offerTrack}>
+            {[false, true].map((repeatedRun) => (
+              <div className={styles.offerRun} aria-hidden={repeatedRun || undefined} key={String(repeatedRun)}>
+                <OfferMessage />
+                <OfferMessage repeat />
+              </div>
+            ))}
+          </div>
+        </div>
       </aside>
     )}
     <section className={`hero ${styles.homeHero}`}>
@@ -48,4 +61,14 @@ export default function Home() {
       <a className="button" href={bookingUrl}>Book Appointment</a>
     </div>
   </>;
+}
+
+function OfferMessage({ repeat = false }: { repeat?: boolean }) {
+  return (
+    <span className={repeat ? `${styles.offerMessage} ${styles.offerRepeat}` : styles.offerMessage} aria-hidden={repeat || undefined}>
+      <strong>New customers get $10 off</strong>
+      <span aria-hidden="true">·</span>
+      <span>Show code <b>STARZ10</b> in the shop</span>
+    </span>
+  );
 }

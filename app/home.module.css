@@ -78,21 +78,108 @@
 
 
 .offer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 2px 16px;
-  padding: 10px 16px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px;
+  align-items: stretch;
   background: var(--brick);
   color: var(--white);
-  text-align: center;
   font-size: .875rem;
   line-height: 1.4;
 }
 
-.offer b {
+.offerWindow {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.offerTrack {
+  display: flex;
+  width: max-content;
+  min-width: 200%;
+  animation: offerScroll 12s linear infinite;
+}
+
+.offerRun {
+  display: flex;
+  flex: 1 0 auto;
+  justify-content: space-around;
+  gap: 2rem;
+  padding-inline: 1rem;
+}
+
+.offerMessage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .625rem;
+  padding-block: 10px;
   white-space: nowrap;
+}
+
+.offer b {
   letter-spacing: .06em;
+}
+
+.offerRepeat {
+  display: none;
+}
+
+.offerPause {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.offerControl {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  border-inline-start: 1px solid rgb(255 255 255 / 35%);
+  cursor: pointer;
+}
+
+.offerPause:focus-visible + .offerControl {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.playIcon,
+.offerPause:checked + .offerControl .pauseIcon {
+  display: none;
+}
+
+.offerPause:checked + .offerControl .playIcon {
+  display: inline;
+}
+
+.offerPause:checked ~ .offerWindow .offerTrack {
+  animation-play-state: paused;
+}
+
+@keyframes offerScroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (min-width: 900px) {
+  .offerTrack { animation-duration: 20s; }
+  .offerRepeat { display: inline-flex; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offer { grid-template-columns: minmax(0, 1fr); }
+  .offerPause, .offerControl, .offerRepeat, .offerRun[aria-hidden] { display: none; }
+  .offerTrack { width: 100%; min-width: 0; animation: none; }
+  .offerMessage { flex-wrap: wrap; gap: 2px .625rem; white-space: normal; text-align: center; }
 }
 
 .mobileBooking {
