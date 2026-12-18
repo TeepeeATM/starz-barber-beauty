@@ -1,6 +1,13 @@
 export const bookingUrl = "https://booksy.com/en-us/1057189_starz-barber-beauty_barber-shop_25680_horn-lake";
 export const shopPhone = { label: "(662) 393-8902", href: "tel:+16623938902" };
 
+export const shopHours = [
+  { day: "Monday", hours: "9 AM–5 PM" },
+  { day: "Tuesday–Friday", hours: "9 AM–6 PM" },
+  { day: "Saturday", hours: "7 AM–3 PM" },
+  { day: "Sunday", hours: "By appointment" },
+];
+
 export const services = [
   { group: "Haircuts", name: "Adult haircut with shave", price: "$50+", time: "55 min", note: "Haircut, neckline cleanup and razor shave." },
   { group: "Haircuts", name: "Adult haircut", price: "$40+", time: "40 min", note: "Clipper or shear cut with a clean finish; no shave." },
