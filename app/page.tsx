@@ -13,20 +13,13 @@ export default function Home() {
   return <>
     {showFirstVisitOffer && (
       <aside className={styles.offer} aria-label="First visit offer">
-        <input id="pause-offer" className={styles.offerPause} type="checkbox" aria-label="Pause offer animation" />
-        <label className={styles.offerControl} htmlFor="pause-offer" aria-hidden="true">
-          <span className={styles.pauseIcon}>Ⅱ</span>
-          <span className={styles.playIcon}>▶</span>
-        </label>
-        <div className={styles.offerWindow}>
-          <div className={styles.offerTrack}>
-            {[false, true].map((repeatedRun) => (
-              <div className={styles.offerRun} aria-hidden={repeatedRun || undefined} key={String(repeatedRun)}>
-                <OfferMessage />
-                <OfferMessage repeat />
-              </div>
-            ))}
-          </div>
+        <div className={styles.offerTrack}>
+          {[false, true].map((repeatedRun) => (
+            <div className={styles.offerRun} aria-hidden={repeatedRun || undefined} key={String(repeatedRun)}>
+              <OfferMessage />
+              <OfferMessage repeat />
+            </div>
+          ))}
         </div>
       </aside>
     )}

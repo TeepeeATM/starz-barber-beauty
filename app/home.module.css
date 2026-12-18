@@ -78,24 +78,11 @@
 
 
 .offer {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 40px;
-  align-items: stretch;
+  overflow: hidden;
   background: var(--brick);
   color: var(--white);
   font-size: .875rem;
   line-height: 1.4;
-}
-
-.offerWindow {
-  grid-column: 1;
-  grid-row: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  min-width: 0;
-  overflow: hidden;
 }
 
 .offerTrack {
@@ -130,42 +117,6 @@
   display: none;
 }
 
-.offerPause {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  margin: 0;
-  opacity: 0;
-}
-
-.offerControl {
-  grid-column: 2;
-  grid-row: 1;
-  display: grid;
-  place-items: center;
-  min-height: 40px;
-  border-inline-start: 1px solid rgb(255 255 255 / 35%);
-  cursor: pointer;
-}
-
-.offerPause:focus-visible + .offerControl {
-  outline: 2px solid currentColor;
-  outline-offset: -4px;
-}
-
-.playIcon,
-.offerPause:checked + .offerControl .pauseIcon {
-  display: none;
-}
-
-.offerPause:checked + .offerControl .playIcon {
-  display: inline;
-}
-
-.offerPause:checked ~ .offerWindow .offerTrack {
-  animation-play-state: paused;
-}
-
 @keyframes offerScroll {
   to { transform: translateX(-50%); }
 }
@@ -176,8 +127,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .offer { grid-template-columns: minmax(0, 1fr); }
-  .offerPause, .offerControl, .offerRepeat, .offerRun[aria-hidden] { display: none; }
+  .offerRepeat, .offerRun[aria-hidden] { display: none; }
   .offerTrack { width: 100%; min-width: 0; animation: none; }
   .offerMessage { flex-wrap: wrap; gap: 2px .625rem; white-space: normal; text-align: center; }
 }
